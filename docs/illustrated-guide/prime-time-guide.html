@@ -1,0 +1,838 @@
+<title>Life Cycle Modeling Is Ready for Prime Time</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="An illustrated guide to the paper by Christopher D. Carroll, Alan Lujan and Matthew N. White.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,750&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: one reading column (about 66 characters) with figures breaking out to a wider
+   measure; the age axis, 25 to 95, recurs in every figure as the page's structural device. */
+:root {
+  --bg: #f2f4f5;
+  --surface: #fdfdfc;
+  --ink: #14171c;
+  --ink-2: #434a55;
+  --muted: #677080;
+  --rule: #d6dbe1;
+  --band: #e7ebef;
+  --bar: #a3abb6;
+  --mark: rgba(245, 194, 40, 0.45);
+  --kicker: #6f4f00;
+  --s-lcp: #2a78d6;
+  --s-wg: #eb6834;
+  --s-trp: #1baf7a;
+  --s-data: #14171c;
+  --f-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --measure: 66ch;
+  --wide: 1040px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1114; --surface: #17191c; --ink: #eceef1; --ink-2: #b8bfc9; --muted: #8b939f;
+    --rule: #2b3037; --band: #1e2227; --bar: #5b636e; --mark: rgba(245, 194, 40, 0.26); --kicker: #e3b94c;
+    --s-lcp: #3987e5; --s-wg: #d95926; --s-trp: #199e70; --s-data: #eceef1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1114; --surface: #17191c; --ink: #eceef1; --ink-2: #b8bfc9; --muted: #8b939f;
+  --rule: #2b3037; --band: #1e2227; --bar: #5b636e; --mark: rgba(245, 194, 40, 0.26); --kicker: #e3b94c;
+  --s-lcp: #3987e5; --s-wg: #d95926; --s-trp: #199e70; --s-data: #eceef1;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: calc(var(--wide) + 64px);
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: 0.9em; }
+p { margin: 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; color: var(--ink); }
+h1 { font-size: clamp(2.3rem, 6vw, 4.3rem); line-height: 1.02; font-weight: 750; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.25rem); line-height: 1.12; font-weight: 750; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; line-height: 1.25; font-weight: 600; }
+.kicker {
+  font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--kicker); font-weight: 500;
+}
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+mark { background: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 88%, transparent 88%); color: inherit; padding: 0 0.1em; }
+em { font-style: italic; }
+math { font-size: 1.12em; }
+math[display="block"] { margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; }
+
+/* Hero */
+.hero { padding-block: clamp(36px, 7vw, 76px) 28px; display: grid; gap: 22px; }
+.hero .dek { font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.45; max-width: 40ch; color: var(--ink-2); }
+.byline { font-family: var(--f-display); font-size: 1rem; color: var(--ink-2); }
+.byline strong { color: var(--ink); font-weight: 600; }
+
+/* Contents */
+.contents { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding-block: 14px; }
+.contents ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--f-display); font-size: 0.98rem; }
+.contents a { text-decoration: none; color: var(--ink-2); }
+.contents a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Sections */
+section { padding-block: clamp(44px, 7vw, 80px) 0; display: grid; gap: 20px; }
+section > header { display: grid; gap: 8px; max-width: var(--measure); }
+
+/* Figures */
+figure { margin: 0; }
+.fig {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 18px clamp(12px, 2.4vw, 24px) 14px; display: grid; gap: 12px; min-width: 0;
+}
+.fig-title { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+.fig-sub { font-family: var(--f-display); font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
+figcaption { font-size: 0.92rem; color: var(--ink-2); line-height: 1.5; max-width: 80ch; }
+.chart { position: relative; min-width: 0; }
+.chart svg { display: block; overflow: visible; }
+.chart svg:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.axis text, .lbl { font-family: var(--f-mono); font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.end-lbl { font-family: var(--f-display); font-size: 12px; fill: var(--ink-2); font-weight: 600; }
+.band-lbl { font-family: var(--f-display); font-size: 11px; fill: var(--muted); }
+.grid line { stroke: var(--rule); stroke-width: 1; }
+.tip {
+  position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 8px; padding: 8px 10px; font-family: var(--f-display); font-size: 12.5px; line-height: 1.35;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); min-width: 168px; z-index: 2;
+}
+.tip .tip-head { color: var(--muted); font-family: var(--f-mono); font-size: 11px; margin-bottom: 4px; }
+.tip-row { display: grid; grid-template-columns: 16px auto 1fr; align-items: center; gap: 6px; }
+.tip-row b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+.tip-row span { color: var(--ink-2); }
+.key { width: 14px; height: 0; border-top: 2px solid; display: inline-block; }
+.key.dash { border-top-style: dashed; }
+.key.dot { width: 9px; height: 9px; border: none; border-radius: 50%; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.legend button, .legend .item {
+  font: 500 0.86rem/1 var(--f-display); color: var(--ink); background: transparent;
+  border: 1px solid var(--rule); border-radius: 999px; padding: 6px 11px 6px 9px;
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+}
+.legend .item { cursor: default; border-color: transparent; padding-left: 0; }
+.legend button[aria-pressed="false"] { color: var(--muted); border-style: dashed; }
+.legend button[aria-pressed="false"] .key { opacity: 0.35; }
+.legend button:hover { border-color: var(--ink-2); }
+
+details.numbers summary { cursor: pointer; font-family: var(--f-display); font-size: 0.88rem; color: var(--ink-2); width: fit-content; }
+details.numbers summary:hover { color: var(--ink); }
+.table-scroll { overflow-x: auto; margin-top: 10px; }
+table { border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 12px 6px 0; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font-family: var(--f-display); font-weight: 600; color: var(--ink-2); }
+th:first-child, td:first-child { text-align: left; }
+td { font-family: var(--f-mono); }
+td:first-child { font-family: var(--f-display); }
+
+/* The model, step by step */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: step; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.steps li {
+  counter-increment: step; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 14px 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; font-size: 0.95rem; line-height: 1.5;
+}
+.steps li::before { content: "Step " counter(step); font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kicker); }
+.steps .eq { font-family: var(--f-mono); font-size: 0.86rem; color: var(--ink-2); }
+
+.spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.spec div { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 2px; min-width: 0; }
+.spec dt { font-family: var(--f-display); font-size: 0.82rem; color: var(--muted); }
+.spec dd { margin: 0; font-family: var(--f-mono); font-size: 0.95rem; }
+.spec dd small { font-family: var(--f-body); color: var(--ink-2); font-size: 0.85rem; }
+.spec dd.words { font-family: var(--f-display); }
+
+/* Three models */
+.models { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.model {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 18px 16px;
+  display: grid; gap: 10px; align-content: start; min-width: 0; font-size: 0.97rem;
+}
+.model .swatch { display: flex; align-items: center; gap: 10px; }
+.model .swatch i { width: 26px; height: 0; border-top: 3px solid; border-radius: 2px; }
+.model .est { font-family: var(--f-mono); font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; }
+
+/* Bars */
+.bars { display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: minmax(150px, 13rem) 1fr; gap: 12px; align-items: center; }
+.bar-row .name { font-family: var(--f-display); font-size: 0.95rem; }
+.bar-row .name small { display: block; color: var(--muted); font-size: 0.8rem; }
+.bar-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bar { height: 22px; border-radius: 0 4px 4px 0; transition: filter 0.15s; }
+.bar-row:hover .bar, .bar-row:focus-within .bar { filter: brightness(1.08) saturate(1.1); }
+.bar-val { font-family: var(--f-mono); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .bar-row { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Results table */
+.est-table td:nth-child(n+2) { min-width: 4.5em; }
+.est-table td.blank { color: var(--muted); }
+
+/* Explorer */
+.explorer { display: grid; gap: 14px; }
+.explorer label { font-family: var(--f-display); font-size: 0.95rem; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.explorer input[type="range"] { width: 100%; accent-color: var(--s-wg); }
+.seg { display: flex; height: 28px; gap: 2px; border-radius: 4px; overflow: hidden; }
+.seg div { height: 100%; display: flex; align-items: center; padding: 0 8px; font: 600 0.82rem/1 var(--f-display); white-space: nowrap; min-width: 0; overflow: hidden; }
+.seg .eat { background: var(--bar); color: #14171c; }
+.seg .heirs { background: var(--s-wg); color: #14171c; }
+.readout { display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: var(--f-display); font-size: 0.95rem; }
+.readout b { font-variant-numeric: tabular-nums; }
+
+blockquote { margin: 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--rule); color: var(--ink-2); font-style: italic; max-width: var(--measure); }
+blockquote cite { display: block; font-style: normal; font-family: var(--f-display); font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.note { font-size: 0.9rem; color: var(--ink-2); }
+
+footer { margin-top: clamp(56px, 8vw, 96px); padding-block: 28px 56px; border-top: 1px solid var(--rule); display: grid; gap: 14px; font-size: 0.92rem; color: var(--ink-2); }
+footer .prose > * + * { margin-top: 0.7em; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">An illustrated guide to the paper</p>
+    <h1>Life Cycle Modeling Is Ready for Prime Time</h1>
+    <p class="byline"><strong>Christopher D. Carroll</strong>, <strong>Alan Lujan</strong> and <strong>Matthew N. White</strong></p>
+    <p class="dek">The textbook life-cycle model tells retirees to spend their savings down toward zero. Real retirees keep their wealth. This paper asks what a model needs before its advice is worth taking, and tests three answers against the data.</p>
+
+    <figure class="fig" aria-labelledby="hero-title">
+      <div>
+        <div class="fig-title" id="hero-title">The drawdown failure</div>
+        <div class="fig-sub">Median wealth as a multiple of annual income, by age</div>
+      </div>
+      <div class="legend" id="hero-legend"></div>
+      <div class="chart" id="hero-chart"></div>
+      <figcaption>Black dots: college-educated households in the Survey of Consumer Finances. Blue line: the standard life-cycle portfolio model, fitted as well as it can be. To match the high wealth of people in their 70s and 80s, the model has to build far too much wealth before 65, and it still runs that wealth down fast in retirement. The faint segments bridge ages 60 to 69, which the estimation leaves out.</figcaption>
+      <details class="numbers"><summary>Show the numbers</summary><div class="table-scroll" id="hero-table"></div></details>
+    </figure>
+  </header>
+
+  <nav class="contents" aria-label="Contents">
+    <ol>
+      <li><a href="#drawdown">The drawdown failure</a></li>
+      <li><a href="#what-changed">What has changed</a></li>
+      <li><a href="#the-model">The baseline model</a></li>
+      <li><a href="#three-models">Three models</a></li>
+      <li><a href="#why-save">Why people say they save</a></li>
+      <li><a href="#fitting">Fitting the models</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#bequest">A bequest motive too strong</a></li>
+      <li><a href="#beliefs">Beliefs about stocks</a></li>
+      <li><a href="#conclusion">What it adds up to</a></li>
+    </ol>
+  </nav>
+
+  <section id="drawdown">
+    <header>
+      <p class="kicker">The problem</p>
+      <h2>Advice that would get an advisor fired</h2>
+    </header>
+    <div class="prose">
+      <p>Franco Modigliani and Richard Brumberg proposed in 1954 that people save and spend to smooth consumption over their whole lives. Seventy years of academic work has turned that idea into precise mathematical models of saving and investing. Financial advisors have mostly ignored them, and the authors think the advisors have had good reason.</p>
+      <p>The standard model's wealth holdings exist only to pay for future consumption. As death becomes more likely with age, the model concludes that retirees should <mark>run their wealth down toward zero and then live pension check to pension check</mark>. The authors were told by a practitioner that recommending exactly this is a good way for an advisor to get fired.</p>
+      <p>The data agree with the clients. In the figure above, median wealth among college-educated households keeps rising after retirement and stays near ten times income into the 90s. The literature calls this the <em>drawdown failure</em>. It shows up in countries with far more generous public health insurance than the United States (Sweden, Norway, Australia, Canada, Japan and the United Kingdom), so fear of large medical bills cannot be the whole explanation.</p>
+    </div>
+  </section>
+
+  <section id="what-changed">
+    <header>
+      <p class="kicker">Why now</p>
+      <h2>Two things have changed</h2>
+    </header>
+    <div class="two">
+      <div class="model">
+        <h3>Computers can now solve the real problem</h3>
+        <p>People face risk to their income, to stock returns, to their health and to their lifespan, and they cannot borrow freely. Each new risk makes the expectations harder to compute, and each new choice multiplies the size of the problem. Computing power has finally caught up: a model with these risks can be solved, and solved thousands of times over while a search tries different preferences.</p>
+      </div>
+      <div class="model">
+        <h3>Economists now listen to what people say</h3>
+        <p>Surveys that ask people directly about their beliefs and their reasons for saving are now taken seriously. Two findings matter here. Retirees say their main reason for saving is <em>liquidity and the future</em>, not their heirs. And many people believe stocks are much riskier than history suggests, which helps explain why they hold fewer of them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="the-model">
+    <header>
+      <p class="kicker">The baseline model</p>
+      <h2>One year in a simulated life</h2>
+    </header>
+    <div class="prose">
+      <p>Each simulated consumer starts work at 25 with no wealth, retires at 65 and can live to 120. Every year they make two decisions in sequence, under uncertainty about everything that follows. All amounts are measured relative to <em>permanent income</em>, roughly the salary a person expects in a normal year. This reduces the consumer's situation to a single number and makes the problem small enough to solve.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>Take stock of resources</strong><span>Market resources: last year's savings with their returns, plus this year's income.</span><span class="eq">m = b + y</span></li>
+      <li><strong>Decide how much to spend</strong><span>What is left becomes assets. Borrowing is not allowed, so assets cannot go below zero.</span><span class="eq">a = m − c ≥ 0</span></li>
+      <li><strong>Decide how much to put in stocks</strong><span>A share ς of assets goes to stocks; the rest earns the safe return.</span><span class="eq">R = R<sub>f</sub> + (R̃ − R<sub>f</sub>)·ς</span></li>
+      <li><strong>Survive, or not</strong><span>The chance of living to next year comes from Social Security life tables and falls with age.</span><span class="eq">ℒ<sub>80→90</sub> ≈ 0.3</span></li>
+      <li><strong>Income arrives</strong><span>Permanent income moves with the age profile and a permanent shock; a transitory shock (zero in a spell of unemployment) sets this year's pay.</span><span class="eq">p′ = p·Γ·ψ,  y′ = p′·θ</span></li>
+    </ol>
+    <figure class="fig" aria-label="Calibration">
+      <div class="fig-title">The numbers the model takes as given</div>
+      <dl class="spec">
+        <div><dt>Safe return</dt><dd>R = 1.01 <small>(1 percent a year)</small></dd></div>
+        <div><dt>Expected stock premium</dt><dd>0.03 <small>(standard deviation 0.20)</small></dd></div>
+        <div><dt>Time preference</dt><dd>β = 1 <small>(the future counts fully)</small></dd></div>
+        <div><dt>Chance of unemployment</dt><dd>5% <small>a year, while working</small></dd></div>
+        <div><dt>Income growth and risk</dt><dd class="words">Cagetti (2003) <small>age profiles</small></dd></div>
+        <div><dt>Survival</dt><dd class="words">Social Security <small>actuarial life tables</small></dd></div>
+        <div><dt>Retirement</dt><dd>Age 65 <small>for everyone</small></dd></div>
+        <div><dt>Risk in retirement</dt><dd class="words">Age-64 income shocks <small>continue, standing in for spending shocks</small></dd></div>
+      </dl>
+      <figcaption>The returns are lower than economists usually assume (1.02 and 0.06 are common). Financial planners are conservative about their clients' returns, and the authors follow them. Setting β = 1 also keeps one free parameter out of the estimation.</figcaption>
+    </figure>
+  </section>
+
+  <section id="three-models">
+    <header>
+      <p class="kicker">Three answers</p>
+      <h2>What makes people keep their wealth?</h2>
+    </header>
+    <div class="prose">
+      <p>All three models share the machinery above. They differ only in what the consumer values. Each line color stays with its model in every figure that follows.</p>
+    </div>
+    <div class="models">
+      <article class="model">
+        <div class="swatch"><i style="border-color: var(--s-lcp)"></i><h3>Life-Cycle Portfolio</h3></div>
+        <p>The textbook case. Utility comes only from consumption, so wealth is worth holding only to spend later.</p>
+        <math display="block" aria-label="u of c equals c to the power one minus rho, over one minus rho"><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msup><mi>c</mi><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></msup><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></mfrac></mrow></math>
+        <p class="est">Estimated: ρ, the coefficient of relative risk aversion</p>
+      </article>
+      <article class="model">
+        <div class="swatch"><i style="border-color: var(--s-wg)"></i><h3>Warm-Glow Bequest</h3></div>
+        <p>Adds pleasure from the thought of leaving an estate, received if the consumer dies before next year. The authors write it as a "consumption function at death": the person acts as if they will consume <em>c</em> = <em>γa</em> + <em>κ</em> one last time.</p>
+        <math display="block" aria-label="e of a equals alpha times a plus a-min to the power one minus rho, over one minus rho"><mrow><mi>e</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>α</mi><mfrac><msup><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>a̲</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></msup><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></mfrac></mrow></math>
+        <p class="est">Estimated: ρ; the bequest MPC γ; the bequest intercept κ</p>
+      </article>
+      <article class="model">
+        <div class="swatch"><i style="border-color: var(--s-trp)"></i><h3>Wealth in the Utility Function</h3></div>
+        <p>Owning wealth gives satisfaction in itself, combined with consumption in a Cobb-Douglas form. The authors call it the Tzitzouris-Rotemberg-Poterba, or <em>TRP</em>, utility function.</p>
+        <math display="block" aria-label="u of c and a equals c to the one minus delta times a to the delta, all to the one minus rho, over one minus rho"><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>c</mi><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msup><mrow><mo stretchy="false">(</mo><msup><mi>c</mi><mrow><mn>1</mn><mo>−</mo><mi>δ</mi></mrow></msup><msup><mi>a</mi><mi>δ</mi></msup><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></msup><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></mfrac></mrow></math>
+        <p class="est">Estimated: ρ; the wealth share δ</p>
+      </article>
+    </div>
+    <div class="prose">
+      <p class="note">Two other popular changes to preferences, habit formation and Epstein-Zin preferences, are set aside. The parameter values they need to match aggregate data would make households eager to insure almost every risk, including by buying private unemployment insurance, which almost nobody buys.</p>
+    </div>
+  </section>
+
+  <section id="why-save">
+    <header>
+      <p class="kicker">Survey evidence</p>
+      <h2>Why people say they save</h2>
+    </header>
+    <figure class="fig" aria-labelledby="save-title">
+      <div>
+        <div class="fig-title" id="save-title">Most important reason for saving</div>
+        <div class="fig-sub">College-educated households over 70, Survey of Consumer Finances, 1995 to 2022</div>
+      </div>
+      <div class="bars" id="save-bars" role="list"></div>
+      <figcaption>Highlighted bars: the answers that correspond to the two alternative models. "Family", which includes bequests, is the answer the Warm-Glow model relies on; it is given by 6 percent. "Liquidity / The Future", the motive behind wealth in the utility function, is the most common answer.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Historical evidence points the same way. In Frederic Cople Jaher's chronicle of the richest Americans, the tycoons give many reasons for piling up wealth, and almost none of them is a bequest motive of the kind economists model.</p>
+    </div>
+    <blockquote>"I would rather leave my son a curse than the almighty dollar."<cite>Andrew Carnegie, who gave away more than 90 percent of his fortune before he died</cite></blockquote>
+  </section>
+
+  <section id="fitting">
+    <header>
+      <p class="kicker">Estimation</p>
+      <h2>Fitting the models to the data</h2>
+    </header>
+    <div class="prose">
+      <p>Risk aversion and the strength of a bequest or wealth motive cannot be measured directly. The method of simulated moments finds them indirectly. For a trial set of parameters, the computer solves the model, simulates thousands of lives, and computes the same statistics (the <em>moments</em>) that were computed from the data. A search then adjusts the parameters until the simulated and actual moments are as close as possible:</p>
+    </div>
+    <math display="block" aria-label="minimize over theta the sum over i of omega i times q i minus q hat i of theta, squared"><mrow><munder><mi>min</mi><mi>θ</mi></munder><mo>&#8202;</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msup><mrow><mo>(</mo><msub><mi>ω</mi><mi>i</mi></msub><mo stretchy="false">[</mo><msub><mi>q</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>q</mi><mo>^</mo></mover><mi>i</mi></msub><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>
+    <figure class="fig" aria-labelledby="ruler-title">
+      <div>
+        <div class="fig-title" id="ruler-title">The 17 moments the models must match</div>
+        <div class="fig-sub">Each block is a five-year age group</div>
+      </div>
+      <div class="chart" id="ruler"></div>
+      <figcaption>Wealth is net worth: financial assets, housing and vehicles, less debt. Income is wages, salaries, Social Security and retirement income. Ages 60 to 69 are left out because the model retires everyone at exactly 65, while real people retire across that decade. The stock-share targets are the target-date-fund glidepath reported by Aboagye and coauthors (2024), which many workers follow by default through their employer's plan. Weights make the two groups count about equally.</figcaption>
+    </figure>
+    <div class="prose">
+      <p class="note">The models are solved and simulated with the Econ-ARK project's HARK toolkit. The search uses optimagic with the tranquilo optimizer, which is designed for least-squares problems whose objective is noisy because it comes from simulation.</p>
+    </div>
+  </section>
+
+  <section id="results">
+    <header>
+      <p class="kicker">Results</p>
+      <h2>What the estimates say</h2>
+    </header>
+    <figure class="fig" aria-labelledby="est-title">
+      <div class="fig-title" id="est-title">Estimated parameters</div>
+      <div class="table-scroll">
+        <table class="est-table">
+          <thead><tr><th>Model</th><th>Criterion</th><th>Risk aversion ρ</th><th>Wealth share δ</th><th>Bequest MPC γ</th><th>Bequest intercept κ</th></tr></thead>
+          <tbody>
+            <tr><td><span class="key" style="border-color: var(--s-lcp)"></span>&nbsp; Life-Cycle Portfolio</td><td>1.049</td><td>9.195</td><td class="blank">–</td><td class="blank">–</td><td class="blank">–</td></tr>
+            <tr><td><span class="key" style="border-color: var(--s-wg)"></span>&nbsp; Warm-Glow Bequest</td><td>0.104</td><td>4.594</td><td class="blank">–</td><td>0.112</td><td>0.321</td></tr>
+            <tr><td><span class="key" style="border-color: var(--s-trp)"></span>&nbsp; Wealth in Utility (TRP)</td><td>0.304</td><td>5.136</td><td>0.248</td><td class="blank">–</td><td class="blank">–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>The criterion is the weighted squared distance between the model's moments and the data's, so lower means a better fit. Risk aversion between 1 and 5 is usually considered typical.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>The <strong>Life-Cycle Portfolio</strong> model needs a risk aversion above 9, the familiar finding that portfolio models must make people extremely risk averse to stop them from holding nearly all stocks. Even so it fits worst by far. It overshoots wealth before 65 and then spends it down.</p>
+      <p>The <strong>Warm-Glow</strong> model fits best, with a more ordinary risk aversion of about 4.6, by holding wealth steady deep into retirement. The next section shows why that fit is suspect.</p>
+      <p>The <strong>wealth-in-utility</strong> model, the authors' preferred specification, estimates a risk aversion of 5.14 and gives wealth a quarter of the weight in utility. It needs far less early overshooting than the standard model, holds more wealth through retirement, and does so for a reason people actually give.</p>
+    </div>
+    <figure class="fig" aria-labelledby="fit-title">
+      <div>
+        <div class="fig-title" id="fit-title">Wealth over the life cycle, three models against the data</div>
+        <div class="fig-sub">Median wealth as a multiple of annual income. Select a model to show or hide it.</div>
+      </div>
+      <div class="legend" id="fit-legend"></div>
+      <div class="chart" id="fit-chart"></div>
+      <details class="numbers"><summary>Show the numbers</summary><div class="table-scroll" id="fit-table"></div></details>
+    </figure>
+    <figure class="fig" aria-labelledby="share-title">
+      <div>
+        <div class="fig-title" id="share-title">Share of savings held in stocks, after 70</div>
+        <div class="fig-sub">Median risky share; the target is the target-date-fund glidepath</div>
+      </div>
+      <div class="legend" id="share-legend"></div>
+      <div class="chart" id="share-chart"></div>
+      <figcaption>Because it does not need extreme risk aversion, the wealth-in-utility model gets closer to the glidepath than the standard model. Valuing wealth itself gives people a reason to keep a safe floor of assets. The Warm-Glow model matches the level and the gentle downward slope comparably well.</figcaption>
+      <details class="numbers"><summary>Show the numbers</summary><div class="table-scroll" id="share-table"></div></details>
+    </figure>
+  </section>
+
+  <section id="bequest">
+    <header>
+      <p class="kicker">A closer look</p>
+      <h2>A bequest motive that is too strong</h2>
+    </header>
+    <div class="prose">
+      <p>The Warm-Glow model's estimates describe a consumer who, facing certain death, would spend a small amount on themselves and leave nearly everything else to their heirs. Try it below: of every additional unit of resources beyond about a third of a year's permanent income, roughly nine-tenths goes to the heirs.</p>
+    </div>
+    <figure class="fig" aria-labelledby="death-title">
+      <div class="fig-title" id="death-title">If death were certain this year</div>
+      <div class="explorer">
+        <label for="death-m"><span>Resources, as a multiple of permanent income</span><b class="mono" id="death-m-val">5.0</b></label>
+        <input type="range" id="death-m" min="0" max="20" step="0.1" value="5">
+        <div class="seg" id="death-seg" aria-hidden="true"><div class="eat" id="death-eat"></div><div class="heirs" id="death-heirs"></div></div>
+        <div class="readout" aria-live="polite"><span>Consumed: <b id="death-c"></b></span><span>Left to heirs: <b id="death-a"></b></span><span>Share left to heirs: <b id="death-share"></b></span></div>
+      </div>
+      <figcaption>Computed from the estimates γ = 0.112 and κ = 0.321. A consumer who knows this is their last year chooses c to balance the utility of consumption against the warm glow of the estate, which gives c = (γm + κ) / (1 + γ) whenever resources m exceed κ, and c = m below it.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>That strength reaches back through the whole life. The authors keep the estimated risk aversion but switch the bequest motive off, by raising the bequest intercept so far that leaving more has no value. The figure below shows the result. Retirees spend down again, which is expected. But workers also save far less, from their 30s onward.</p>
+    </div>
+    <figure class="fig" aria-labelledby="nobeq-title">
+      <div>
+        <div class="fig-title" id="nobeq-title">The Warm-Glow model with and without its bequest motive</div>
+        <div class="fig-sub">Median wealth as a multiple of annual income</div>
+      </div>
+      <div class="legend" id="nobeq-legend"></div>
+      <div class="chart" id="nobeq-chart"></div>
+      <figcaption>In the fitted model, the urge to leave an estate drives the saving of 40-year-olds. Retirees in the survey almost never name bequests as their reason for saving, so the model matches the data for the wrong reasons. A pension plan's duty also runs to the employee, not to the employee's heirs. The authors include the model to show that there is more than one way to hold wealth up in retirement, not to recommend it.</figcaption>
+      <details class="numbers"><summary>Show the numbers</summary><div class="table-scroll" id="nobeq-table"></div></details>
+    </figure>
+  </section>
+
+  <section id="beliefs">
+    <header>
+      <p class="kicker">Subjective beliefs</p>
+      <h2>What if people think stocks are riskier than they are?</h2>
+    </header>
+    <div class="prose">
+      <p>The estimates so far assume people know the true distribution of stock returns. Survey work by Mateo Velásquez-Giraldo finds that even college-educated people believe stocks are much riskier than history shows. The authors re-estimate with consumers who decide as if stocks offered a premium of about 8 percentage points with a standard deviation of returns of about 0.48, while the returns they actually experience keep the true 3 points and 0.20.</p>
+      <p>Under these beliefs, the estimated risk aversion falls to <strong>3.26</strong> in the Warm-Glow model and <strong>2.84</strong> in the wealth-in-utility model, squarely in the typical range. Pessimism about stocks does the work that extreme risk aversion had to do.</p>
+    </div>
+    <figure class="fig" aria-labelledby="beliefs-title">
+      <div>
+        <div class="fig-title" id="beliefs-title">Stock share after 70, with pessimistic and with correct beliefs</div>
+        <div class="fig-sub">Median risky share. Solid lines: the beliefs the estimates assume. Dashed lines: the same people, told the truth about stocks.</div>
+      </div>
+      <div class="legend" id="beliefs-legend"></div>
+      <div class="chart" id="beliefs-chart"></div>
+      <figcaption>With the same preferences and correct beliefs, these consumers would hold half or more of their savings in stocks. Advice built on a model therefore depends on the beliefs behind the behavior it was fitted to. Part of an advisor's job may be to correct those beliefs.</figcaption>
+      <details class="numbers"><summary>Show the numbers</summary><div class="table-scroll" id="beliefs-table"></div></details>
+    </figure>
+  </section>
+
+  <section id="conclusion">
+    <header>
+      <p class="kicker">Conclusion</p>
+      <h2>What it adds up to</h2>
+    </header>
+    <div class="prose">
+      <p>The paper's thesis is that rigorous life-cycle models can now give advice that makes sense, provided their assumptions are disciplined by survey data and by what financial advisors know about their clients. Its own example is modest: putting wealth directly in the utility function lowers the risk aversion the model needs, keeps wealth up in retirement and moves portfolios toward what people hold, without asking 40-year-olds to save for their heirs.</p>
+      <p>Much remains. Housing is the largest open question: owning a home adds a risk the owner cannot control, which should reduce how much stock risk they take on. By how much can only be answered by solving a model with housing in it, and that is just now becoming computationally possible.</p>
+      <p>The authors close by inviting academics and the financial industry to build these models together, so that advice could rest on the optimal solution to a well-defined problem, which is what many clients already assume it does.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="prose">
+      <p><strong>About this guide.</strong> The paper and its code are in the <a href="https://github.com/econ-ark/Life-Cycle-Prime-Time" target="_blank" rel="noopener">Life-Cycle-Prime-Time repository</a> on GitHub, which is an <a href="https://github.com/econ-ark/REMARK" target="_blank" rel="noopener">Econ-ARK REMARK</a>: its <span class="mono">reproduce.sh</span> repeats the estimations behind the table above.</p>
+      <p>The model curves in these figures were computed from the paper's own code at the estimates in its table, with the steps of the notebook that draws the paper's figures, and they match those figures. The survey data and the glidepath targets come from the same code. The TRP criterion appears as 0.304; versions of the paper's table before November 2026 print 0.306, a transcription error.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var D = {"agesW":[28,33,38,43,48,53,58,73,78,83,88,93],"agesS":[73,78,83,88,93],"dataW":[0.658,0.974,1.782,2.389,3.237,4.245,5.329,8.803,9.853,8.755,11.362,9.976],"dataS":[0.37,0.336,0.321,0.321,0.321],"lcpW":[1.325,2.731,3.899,4.964,5.978,6.936,7.765,8.673,7.523,6.203,4.798,3.449],"lcpS":[0.293,0.29,0.288,0.291,0.298],"wgW":[0.89,1.549,2.233,3.06,4.107,5.301,6.462,10.097,10.089,9.905,9.584,9.2],"wgS":[0.427,0.386,0.35,0.323,0.305],"trpW":[1.171,2.087,2.9,3.769,4.751,5.875,7.069,10.994,10.678,9.851,8.517,6.764],"trpS":[0.322,0.309,0.301,0.297,0.301],"wgNoBeqW":[0.765,1.213,1.696,2.272,2.961,3.779,4.57,5.59,4.609,3.429,2.291,1.349],"wgSubjS":[0.381,0.353,0.33,0.313,0.302],"wgCorrS":[0.789,0.727,0.676,0.635,0.611],"trpSubjS":[0.244,0.235,0.23,0.23,0.238],"trpCorrS":[0.538,0.517,0.505,0.506,0.524]};
+
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function h(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function pts(xs, ys) { return xs.map(function (x, i) { return [x, ys[i]]; }); }
+  function ageLabel(x) { return "Ages " + (x - 2) + " to " + (x + 2); }
+  var fmtW = function (v) { return v.toFixed(1) + "×"; };
+  var fmtS = function (v) { return Math.round(v * 100) + "%"; };
+
+  /* A line chart: crosshair and tooltip on hover or arrow keys, a legend that can toggle
+     series, sparing end labels, and a table of every value. */
+  function lineChart(opt) {
+    var root = document.getElementById(opt.chart);
+    var legend = opt.legend ? document.getElementById(opt.legend) : null;
+    var hidden = {};
+    var focusIdx = null;
+
+    if (legend) {
+      opt.series.forEach(function (s) {
+        var b = h(opt.toggle ? "button" : "span", opt.toggle ? "" : "item");
+        if (opt.toggle) { b.type = "button"; b.setAttribute("aria-pressed", "true"); }
+        var k = h("span", "key" + (s.dash ? " dash" : "") + (s.dots ? " dot" : ""));
+        if (s.dots) k.style.background = "var(" + s.color + ")"; else k.style.borderColor = "var(" + s.color + ")";
+        b.appendChild(k);
+        b.appendChild(document.createTextNode(s.label));
+        if (opt.toggle) {
+          b.addEventListener("click", function () {
+            hidden[s.id] = !hidden[s.id];
+            b.setAttribute("aria-pressed", hidden[s.id] ? "false" : "true");
+            draw();
+          });
+        }
+        legend.appendChild(b);
+      });
+    }
+
+    if (opt.table) {
+      var t = h("table");
+      var thead = h("thead"); var tr = h("tr");
+      tr.appendChild(h("th", null, "Age group"));
+      opt.series.forEach(function (s) { tr.appendChild(h("th", null, s.label)); });
+      thead.appendChild(tr); t.appendChild(thead);
+      var tb = h("tbody");
+      opt.xs.forEach(function (x, i) {
+        var r = h("tr");
+        r.appendChild(h("td", null, (x - 2) + " to " + (x + 2)));
+        opt.series.forEach(function (s) { r.appendChild(h("td", null, opt.fmt(s.ys[i]))); });
+        tb.appendChild(r);
+      });
+      t.appendChild(tb);
+      document.getElementById(opt.table).appendChild(t);
+    }
+
+    var tip = h("div", "tip"); tip.hidden = true; root.appendChild(tip);
+    var svg;
+
+    function draw() {
+      if (svg) svg.remove();
+      var W = Math.max(280, root.clientWidth);
+      var narrow = W < 560;
+      var H = opt.height || (narrow ? 250 : 320);
+      var m = { l: 40, r: narrow ? 14 : 112, t: 14, b: 30 };
+      var iw = W - m.l - m.r, ih = H - m.t - m.b;
+      var X = function (x) { return m.l + (x - opt.x[0]) / (opt.x[1] - opt.x[0]) * iw; };
+      var Y = function (y) { return m.t + (1 - (y - opt.y[0]) / (opt.y[1] - opt.y[0])) * ih; };
+
+      svg = el("svg", { width: W, height: H, role: "img", tabindex: "0", "aria-label": opt.aria }, null);
+      root.insertBefore(svg, tip);
+
+      // Bands and markers behind everything.
+      (opt.bands || []).forEach(function (b) {
+        var r = el("rect", { x: X(b.from), y: m.t, width: X(b.to) - X(b.from), height: ih }, svg);
+        r.style.fill = "var(--band)";
+        if (b.label && !narrow) {
+          var tl = el("text", { x: (X(b.from) + X(b.to)) / 2, y: m.t + 13, "text-anchor": "middle", "class": "band-lbl" }, svg);
+          tl.textContent = b.label;
+        }
+      });
+      // Grid and axes.
+      var g = el("g", { "class": "grid" }, svg);
+      opt.yTicks.forEach(function (v) { el("line", { x1: m.l, x2: m.l + iw, y1: Y(v), y2: Y(v) }, g); });
+      var ax = el("g", { "class": "axis" }, svg);
+      opt.yTicks.forEach(function (v) {
+        var tx = el("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, ax);
+        tx.textContent = opt.yFmt(v);
+      });
+      opt.xTicks.forEach(function (v) {
+        var tx = el("text", { x: X(v), y: m.t + ih + 20, "text-anchor": "middle" }, ax);
+        tx.textContent = v;
+      });
+      (opt.marks || []).forEach(function (mk) {
+        var ln = el("line", { x1: X(mk.x), x2: X(mk.x), y1: m.t + (narrow ? 0 : 20), y2: m.t + ih, "stroke-width": 1 }, svg);
+        ln.style.stroke = "var(--muted)";
+        ln.setAttribute("stroke-dasharray", "2 3");
+        var tx = el("text", { x: X(mk.x) + 5, y: m.t + ih - 6, "class": "band-lbl" }, svg);
+        tx.textContent = mk.label;
+      });
+
+      // Series.
+      var visible = opt.series.filter(function (s) { return !hidden[s.id]; });
+      visible.forEach(function (s) {
+        var p = pts(opt.xs, s.ys);
+        var segs = [[]], bridges = [];
+        p.forEach(function (q, i) {
+          if (i > 0 && opt.gapAfter != null && p[i - 1][0] === opt.gapAfter) { bridges.push([p[i - 1], q]); segs.push([]); }
+          segs[segs.length - 1].push(q);
+        });
+        bridges.forEach(function (bq) {
+          var b = el("path", { d: "M" + X(bq[0][0]) + "," + Y(bq[0][1]) + "L" + X(bq[1][0]) + "," + Y(bq[1][1]), fill: "none", "stroke-width": 2, "stroke-dasharray": "3 4", opacity: 0.4 }, svg);
+          b.style.stroke = "var(" + s.color + ")";
+        });
+        segs.forEach(function (sg) {
+          if (sg.length < 2) return;
+          var d = sg.map(function (q, i) { return (i ? "L" : "M") + X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join("");
+          var path = el("path", { d: d, fill: "none", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+          path.style.stroke = "var(" + s.color + ")";
+          if (s.dash) path.setAttribute("stroke-dasharray", "6 5");
+        });
+        if (s.dots) {
+          p.forEach(function (q) {
+            var c = el("circle", { cx: X(q[0]), cy: Y(q[1]), r: 4, "stroke-width": 2 }, svg);
+            c.style.fill = "var(" + s.color + ")";
+            c.style.stroke = "var(--surface)";
+          });
+        }
+      });
+
+      // End labels, only where they will not collide.
+      if (!narrow) {
+        var ends = visible.map(function (s) { return { s: s, y: Y(s.ys[s.ys.length - 1]) }; }).sort(function (a, b) { return a.y - b.y; });
+        var lastY = -Infinity;
+        ends.forEach(function (e) {
+          var y = Math.max(e.y, lastY + 15);
+          var x0 = X(opt.xs[opt.xs.length - 1]);
+          if (y - e.y > 3) {
+            var ld = el("line", { x1: x0 + 4, y1: e.y, x2: x0 + 12, y2: y, "stroke-width": 1 }, svg);
+            ld.style.stroke = "var(--muted)";
+          }
+          var tx = el("text", { x: x0 + 14, y: y + 4, "class": "end-lbl" }, svg);
+          tx.textContent = e.s.short || e.s.label;
+          lastY = y;
+        });
+      }
+
+      // Hover layer.
+      var cross = el("line", { y1: m.t, y2: m.t + ih, "stroke-width": 1, visibility: "hidden" }, svg);
+      cross.style.stroke = "var(--ink-2)";
+      var hl = el("g", {}, svg);
+      var hit = el("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" }, svg);
+
+      function show(i) {
+        focusIdx = i;
+        var x = opt.xs[i];
+        cross.setAttribute("x1", X(x)); cross.setAttribute("x2", X(x)); cross.setAttribute("visibility", "visible");
+        while (hl.firstChild) hl.removeChild(hl.firstChild);
+        tip.textContent = "";
+        tip.appendChild(h("div", "tip-head", ageLabel(x)));
+        visible.forEach(function (s) {
+          var c = el("circle", { cx: X(x), cy: Y(s.ys[i]), r: 4.5, "stroke-width": 2 }, hl);
+          c.style.fill = "var(" + s.color + ")"; c.style.stroke = "var(--surface)";
+          var row = h("div", "tip-row");
+          var k = h("span", "key" + (s.dash ? " dash" : "") + (s.dots ? " dot" : ""));
+          if (s.dots) k.style.background = "var(" + s.color + ")"; else k.style.borderColor = "var(" + s.color + ")";
+          row.appendChild(k); row.appendChild(h("b", null, opt.fmt(s.ys[i]))); row.appendChild(h("span", null, s.label));
+          tip.appendChild(row);
+        });
+        tip.hidden = false;
+        var tw = tip.offsetWidth, th = tip.offsetHeight;
+        var left = X(x) + 14; if (left + tw > W) left = X(x) - tw - 14;
+        tip.style.left = Math.max(0, left) + "px";
+        tip.style.top = Math.max(0, m.t + 8) + "px";
+        void th;
+      }
+      function hide() { focusIdx = null; cross.setAttribute("visibility", "hidden"); while (hl.firstChild) hl.removeChild(hl.firstChild); tip.hidden = true; }
+      function nearest(px) {
+        var best = 0, bd = Infinity;
+        opt.xs.forEach(function (x, i) { var d = Math.abs(X(x) - px); if (d < bd) { bd = d; best = i; } });
+        return best;
+      }
+      hit.addEventListener("pointermove", function (ev) {
+        var r = svg.getBoundingClientRect();
+        show(nearest(ev.clientX - r.left));
+      });
+      hit.addEventListener("pointerleave", hide);
+      svg.addEventListener("focus", function () { show(focusIdx == null ? opt.xs.length - 1 : focusIdx); });
+      svg.addEventListener("blur", hide);
+      svg.addEventListener("keydown", function (ev) {
+        if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+        ev.preventDefault();
+        var i = focusIdx == null ? 0 : focusIdx + (ev.key === "ArrowRight" ? 1 : -1);
+        show(Math.min(opt.xs.length - 1, Math.max(0, i)));
+      });
+    }
+
+    draw();
+    if (window.ResizeObserver) {
+      var lastW = root.clientWidth;
+      new ResizeObserver(function () { if (root.clientWidth !== lastW) { lastW = root.clientWidth; draw(); } }).observe(root);
+    }
+  }
+
+  var wealthAxes = {
+    xs: D.agesW, x: [25, 95], xTicks: [30, 40, 50, 60, 70, 80, 90], y: [0, 12], yTicks: [0, 2, 4, 6, 8, 10, 12],
+    yFmt: function (v) { return v; }, fmt: fmtW, gapAfter: 58,
+    bands: [{ from: 60, to: 70, label: "60–69 not targeted" }], marks: [{ x: 65, label: "Retire at 65" }]
+  };
+  var shareAxes = {
+    xs: D.agesS, x: [70, 95], xTicks: [70, 75, 80, 85, 90, 95], y: [0, 1], yTicks: [0, 0.2, 0.4, 0.6, 0.8, 1],
+    yFmt: function (v) { return Math.round(v * 100) + "%"; }, fmt: fmtS
+  };
+  function make(base, extra) { var o = {}; for (var k in base) o[k] = base[k]; for (var j in extra) o[j] = extra[j]; return o; }
+
+  var DATA_W = { id: "data", label: "Survey data", color: "--s-data", ys: D.dataW, dots: true, short: "Data" };
+  var LCP_W = { id: "lcp", label: "Life-Cycle Portfolio", short: "Life-Cycle", color: "--s-lcp", ys: D.lcpW };
+  var WG_W = { id: "wg", label: "Warm-Glow Bequest", short: "Warm-Glow", color: "--s-wg", ys: D.wgW };
+  var TRP_W = { id: "trp", label: "Wealth in Utility (TRP)", short: "TRP", color: "--s-trp", ys: D.trpW };
+
+  lineChart(make(wealthAxes, { chart: "hero-chart", legend: "hero-legend", table: "hero-table",
+    aria: "Median wealth to income by age: survey data stay high after retirement while the Life-Cycle Portfolio model runs wealth down.",
+    series: [DATA_W, LCP_W] }));
+  lineChart(make(wealthAxes, { chart: "fit-chart", legend: "fit-legend", table: "fit-table", toggle: true,
+    aria: "Median wealth to income by age for the survey data and the three models.",
+    series: [DATA_W, LCP_W, WG_W, TRP_W] }));
+  lineChart(make(shareAxes, { chart: "share-chart", legend: "share-legend", table: "share-table", toggle: true,
+    aria: "Median risky asset share after 70 for the glidepath target and the three models.",
+    series: [{ id: "target", label: "Glidepath target", short: "Target", color: "--s-data", ys: D.dataS, dots: true },
+             { id: "lcp", label: "Life-Cycle Portfolio", short: "Life-Cycle", color: "--s-lcp", ys: D.lcpS },
+             { id: "wg", label: "Warm-Glow Bequest", short: "Warm-Glow", color: "--s-wg", ys: D.wgS },
+             { id: "trp", label: "Wealth in Utility (TRP)", short: "TRP", color: "--s-trp", ys: D.trpS }] }));
+  lineChart(make(wealthAxes, { chart: "nobeq-chart", legend: "nobeq-legend", table: "nobeq-table",
+    aria: "Median wealth to income by age: the Warm-Glow model with and without its bequest motive, and the survey data.",
+    series: [DATA_W, WG_W, { id: "nobeq", label: "Warm-Glow, bequest motive off", short: "No bequest", color: "--s-wg", ys: D.wgNoBeqW, dash: true }] }));
+  lineChart(make(shareAxes, { chart: "beliefs-chart", legend: "beliefs-legend", table: "beliefs-table", toggle: true,
+    aria: "Median risky share after 70 under pessimistic and correct beliefs about stocks.",
+    series: [{ id: "target", label: "Glidepath target", short: "Target", color: "--s-data", ys: D.dataS, dots: true },
+             { id: "wgs", label: "Warm-Glow, pessimistic", short: "Warm-Glow", color: "--s-wg", ys: D.wgSubjS },
+             { id: "wgc", label: "Warm-Glow, correct", short: "Warm-Glow, told", color: "--s-wg", ys: D.wgCorrS, dash: true },
+             { id: "trps", label: "TRP, pessimistic", short: "TRP", color: "--s-trp", ys: D.trpSubjS },
+             { id: "trpc", label: "TRP, correct", short: "TRP, told", color: "--s-trp", ys: D.trpCorrS, dash: true }] }));
+
+  /* Reasons for saving: horizontal bars, value at the tip. */
+  (function () {
+    var rows = [
+      { name: "Liquidity / The Future", v: 0.40, color: "--s-trp" },
+      { name: "Retirement", v: 0.27 },
+      { name: "Purchases", note: "cars, vacation homes", v: 0.13 },
+      { name: "Other", v: 0.08 },
+      { name: "Family", note: "including bequests", v: 0.06, color: "--s-wg" },
+      { name: "Cannot save", v: 0.06 }
+    ];
+    var box = document.getElementById("save-bars");
+    rows.forEach(function (r) {
+      var row = h("div", "bar-row"); row.setAttribute("role", "listitem"); row.tabIndex = 0;
+      row.setAttribute("aria-label", r.name + ": " + Math.round(r.v * 100) + " percent");
+      var nm = h("div", "name", r.name); if (r.note) nm.appendChild(h("small", null, r.note));
+      var tr = h("div", "bar-track");
+      var bar = h("div", "bar"); bar.style.width = (r.v / 0.40 * 82) + "%"; bar.style.background = "var(" + (r.color || "--bar") + ")";
+      tr.appendChild(bar); tr.appendChild(h("span", "bar-val", Math.round(r.v * 100) + "%"));
+      row.appendChild(nm); row.appendChild(tr); box.appendChild(row);
+    });
+  })();
+
+  /* The moments on an age ruler. */
+  (function () {
+    var root = document.getElementById("ruler");
+    var svg;
+    function draw() {
+      if (svg) svg.remove();
+      var W = Math.max(280, root.clientWidth), narrow = W < 560;
+      var m = { l: narrow ? 8 : 190, r: 12 };
+      var H = narrow ? 150 : 118;
+      var X = function (a) { return m.l + (a - 25) / 70 * (W - m.l - m.r); };
+      svg = el("svg", { width: W, height: H, role: "img", "aria-label": "Twelve wealth moments in five-year groups from 25 to 60 and 70 to 95, and five stock-share moments from 70 to 95. Ages 60 to 69 are not targeted." }, root);
+      var rows = [
+        { label: "Wealth ÷ income (12)", y: narrow ? 30 : 18, bins: [25, 30, 35, 40, 45, 50, 55, 70, 75, 80, 85, 90], color: "--s-data" },
+        { label: "Share in stocks (5)", y: narrow ? 82 : 52, bins: [70, 75, 80, 85, 90], color: "--s-trp" }
+      ];
+      var gap = el("rect", { x: X(60), y: 4, width: X(70) - X(60), height: (narrow ? 112 : 78) }, svg);
+      gap.style.fill = "var(--band)";
+      var gt = el("text", { x: (X(60) + X(70)) / 2, y: (narrow ? 112 : 78) - 4, "text-anchor": "middle", "class": "band-lbl" }, svg);
+      gt.textContent = "not targeted";
+      rows.forEach(function (r) {
+        var lt = el("text", narrow ? { x: m.l, y: r.y - 8, "class": "band-lbl" } : { x: m.l - 12, y: r.y + 15, "text-anchor": "end", "class": "band-lbl" }, svg);
+        lt.textContent = r.label;
+        r.bins.forEach(function (b) {
+          var rc = el("rect", { x: X(b) + 1, y: r.y, width: X(b + 5) - X(b) - 2, height: 22, rx: 3 }, svg);
+          rc.style.fill = "var(" + r.color + ")";
+          rc.setAttribute("opacity", r.color === "--s-data" ? 0.82 : 1);
+          var tt = el("title", {}, rc); tt.textContent = r.label.replace(/ \(\d+\)/, "") + ", ages " + (b + 1) + " to " + (b + 5);
+        });
+      });
+      var axisY = narrow ? 128 : 100;
+      var axl = el("line", { x1: X(25), x2: X(95), y1: axisY, y2: axisY, "stroke-width": 1 }, svg);
+      axl.style.stroke = "var(--rule)";
+      for (var a = 25; a <= 95; a += narrow ? 10 : 5) {
+        var tk = el("text", { x: X(a), y: axisY + 15, "text-anchor": "middle", "class": "lbl" }, svg);
+        tk.textContent = a;
+      }
+    }
+    draw();
+    if (window.ResizeObserver) { var lw = root.clientWidth; new ResizeObserver(function () { if (root.clientWidth !== lw) { lw = root.clientWidth; draw(); } }).observe(root); }
+  })();
+
+  /* Consumption at certain death, from the Warm-Glow estimates. */
+  (function () {
+    var g = 0.1118486, k = 0.3210044;
+    var input = document.getElementById("death-m");
+    function upd() {
+      var mval = parseFloat(input.value);
+      var c = mval > k ? (g * mval + k) / (1 + g) : mval;
+      var a = mval - c;
+      document.getElementById("death-m-val").textContent = mval.toFixed(1);
+      document.getElementById("death-c").textContent = c.toFixed(2);
+      document.getElementById("death-a").textContent = a.toFixed(2);
+      document.getElementById("death-share").textContent = mval > 0 ? Math.round(a / mval * 100) + "%" : "–";
+      var eat = document.getElementById("death-eat"), heirs = document.getElementById("death-heirs");
+      var pe = mval > 0 ? c / mval * 100 : 100;
+      eat.style.width = pe + "%"; heirs.style.width = (100 - pe) + "%";
+      eat.textContent = pe > 16 ? "Consumed" : "";
+      heirs.textContent = 100 - pe > 18 ? "Left to heirs" : "";
+      heirs.hidden = a <= 0.0005;
+    }
+    input.addEventListener("input", upd);
+    upd();
+  })();
+})();
+</script>
