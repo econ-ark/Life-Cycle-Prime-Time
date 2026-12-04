@@ -40,7 +40,9 @@ jobs:
       attestations: write
       contents: read
     runs-on: ubuntu-latest
-    if: github.event_name == 'release' && github.event.action == 'published'
+    # Off unless the repository variable PUBLISH_TO_PYPI is "true". No (Test)PyPI project is
+    # set up, and a GitHub release is also what makes Zenodo archive this repository.
+    if: github.event_name == 'release' && github.event.action == 'published' && vars.PUBLISH_TO_PYPI == 'true'
 
     steps:
       - uses: actions/download-artifact@v4

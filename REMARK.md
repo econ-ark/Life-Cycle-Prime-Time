@@ -1,6 +1,11 @@
+---
+# REMARK metadata (econ-ark/REMARK STANDARD.md). econ-ark.org lays this over CITATION.cff.
+tier: 3
+---
+
 # REMARK Metadata
 
-- **Tier**: 2 (Reproducible REMARK)
+- **Tier**: 3 (Published REMARK): release v1.0.0 is archived on Zenodo
 - **Type**: Reproduction
 
 ## Project Information
@@ -190,6 +195,7 @@ Not yet run: x86_64 Linux and Windows.
 |-- README.md               # Project documentation
 |-- LICENSE                 # MIT license
 |-- CITATION.cff            # Citation metadata
+|-- .zenodo.json            # Metadata for the Zenodo archive
 |-- REMARK.md               # This file
 |-- pyproject.toml          # Python package configuration
 |-- uv.lock                 # Locked dependency versions
