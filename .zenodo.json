@@ -1,0 +1,46 @@
+{
+  "title": "Life-Cycle-Prime-Time: code and paper source for \"Life-Cycle Modeling Is Ready for Prime Time\"",
+  "description": "Code, data and paper source for Carroll, Lujan and White (2026), \"Life-Cycle Modeling Is Ready for Prime Time,\" The Journal of Retirement 14(1): 58-85, doi:10.3905/jor.2026.011. The repository estimates life-cycle consumption and portfolio choice models by the method of simulated moments, using the Econ-ARK/HARK toolkit and data from the Survey of Consumer Finances: a standard life-cycle portfolio model, one with a warm-glow bequest motive, and one with wealth in the utility function. reproduce.sh replays the estimations behind the paper's table of parameter estimates in a pinned environment; REMARK.md reports how closely each estimate reproduces. A Tier 3 REMARK of Econ-ARK (https://github.com/econ-ark/REMARK).",
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Carroll, Christopher D.",
+      "affiliation": "Johns Hopkins University",
+      "orcid": "0000-0003-3732-9312"
+    },
+    {
+      "name": "Lujan, Alan",
+      "affiliation": "Johns Hopkins University"
+    },
+    {
+      "name": "White, Matthew N.",
+      "affiliation": "Econ-ARK"
+    }
+  ],
+  "keywords": [
+    "economics",
+    "life-cycle models",
+    "portfolio choice",
+    "method of simulated moments",
+    "dynamic stochastic optimization",
+    "heterogeneous agents",
+    "HARK",
+    "Econ-ARK",
+    "REMARK",
+    "Reproduction"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.3905/jor.2026.011",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/econ-ark/Life-Cycle-Prime-Time/releases/tag/v1.0.0",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}

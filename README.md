@@ -140,6 +140,7 @@ Life-Cycle-Prime-Time/
 ├── pyproject.toml           # Python package configuration
 ├── uv.lock                  # Locked dependency versions
 ├── CITATION.cff             # Citation metadata
+├── .zenodo.json             # Metadata for the Zenodo archive
 ├── REMARK.md                # REMARK tier and metadata
 ├── LICENSE                  # MIT license
 └── README.md                # This file
@@ -173,11 +174,11 @@ allow exploration of the estimation results.
 This repository complies with [REMARK](https://github.com/econ-ark/REMARK)
 (Reproducible Explorations Made using ARK) standards:
 
-- **Tier**: 2 (Reproducible REMARK)
+- **Tier**: 3 (Published REMARK): release v1.0.0 is archived on Zenodo
 - Dockerfile for containerized execution
 - `reproduce.sh` and `reproduce_min.sh` for automated reproduction
 - `binder/environment.yml` for Binder and REMARK cli.py compatibility
-- `CITATION.cff` for citation metadata
+- `CITATION.cff` for citation metadata, and `.zenodo.json` for the Zenodo archive's
 - `REMARK.md` for REMARK tier and project metadata
 
 See [REMARK.md](REMARK.md) for detailed metadata.
