@@ -9,6 +9,9 @@
 - **Authors**: Christopher D. Carroll, Alan Lujan, Matthew N. White
 - **Repository**: https://github.com/econ-ark/Life-Cycle-Prime-Time
 - **Documentation**: https://econ-ark.github.io/Life-Cycle-Prime-Time/
+- **Published paper**: Carroll, Lujan and White (2026), "Life-Cycle Modeling
+  Is Ready for Prime Time," _The Journal of Retirement_ 14(1): 58–85,
+  https://doi.org/10.3905/jor.2026.011
 - **License**: MIT
 
 ## Abstract

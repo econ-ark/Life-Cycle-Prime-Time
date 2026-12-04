@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software, please cite the published article given below as the preferred citation."
 title: "Life-Cycle-Prime-Time"
 abstract: >-
   Estimating life-cycle consumption and portfolio choice models using the
@@ -33,3 +33,23 @@ keywords:
   - heterogeneous agents
   - HARK
   - Econ-ARK
+preferred-citation:
+  type: article
+  title: "Life-Cycle Modeling Is Ready for Prime Time"
+  authors:
+    - family-names: Carroll
+      given-names: Christopher D.
+      orcid: "https://orcid.org/0000-0003-3732-9312"
+    - family-names: Lujan
+      given-names: Alan
+    - family-names: White
+      given-names: Matthew N.
+  journal: "The Journal of Retirement"
+  volume: 14
+  issue: "1"
+  start: 58
+  end: 85
+  year: 2026
+  month: 7
+  doi: "10.3905/jor.2026.011"
+  url: "https://doi.org/10.3905/jor.2026.011"

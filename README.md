@@ -5,6 +5,10 @@ choice models estimated via the method of simulated moments (MSM).
 
 **Documentation**: https://econ-ark.github.io/Life-Cycle-Prime-Time/
 
+**Published paper**: Carroll, Lujan and White (2026), "Life-Cycle Modeling Is
+Ready for Prime Time," _The Journal of Retirement_ 14(1): 58–85,
+https://doi.org/10.3905/jor.2026.011
+
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/econ-ark/Life-Cycle-Prime-Time/HEAD)
 
 ## Overview
@@ -177,6 +181,30 @@ This repository complies with [REMARK](https://github.com/econ-ark/REMARK)
 - `REMARK.md` for REMARK tier and project metadata
 
 See [REMARK.md](REMARK.md) for detailed metadata.
+
+## Citation
+
+If you use this repository, please cite the published paper:
+
+> Carroll, Christopher D., Alan Lujan, and Matthew N. White. 2026. "Life-Cycle
+> Modeling Is Ready for Prime Time." _The Journal of Retirement_ 14 (1): 58–85.
+> https://doi.org/10.3905/jor.2026.011
+
+```bibtex
+@article{CarrollLujanWhite2026,
+  author  = {Carroll, Christopher D. and Lujan, Alan and White, Matthew N.},
+  title   = {Life-Cycle Modeling Is Ready for Prime Time},
+  journal = {The Journal of Retirement},
+  year    = {2026},
+  volume  = {14},
+  number  = {1},
+  pages   = {58--85},
+  doi     = {10.3905/jor.2026.011}
+}
+```
+
+`CITATION.cff` gives the same reference, so GitHub's "Cite this repository"
+link offers it too.
 
 ## Authors
 
