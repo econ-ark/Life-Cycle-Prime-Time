@@ -1,11 +1,13 @@
 ---
 # REMARK metadata (econ-ark/REMARK STANDARD.md). econ-ark.org lays this over CITATION.cff.
 tier: 3
+doi: 10.5281/zenodo.24988753
 ---
 
 # REMARK Metadata
 
-- **Tier**: 3 (Published REMARK): release v1.0.0 is archived on Zenodo
+- **Tier**: 3 (Published REMARK): release v1.0.0 is archived on Zenodo as
+  [doi:10.5281/zenodo.24988753](https://doi.org/10.5281/zenodo.24988753)
 - **Type**: Reproduction
 
 ## Project Information
@@ -17,6 +19,7 @@ tier: 3
 - **Published paper**: Carroll, Lujan and White (2026), "Life-Cycle Modeling
   Is Ready for Prime Time," _The Journal of Retirement_ 14(1): 58–85,
   https://doi.org/10.3905/jor.2026.011
+- **Zenodo archive** (release v1.0.0): https://doi.org/10.5281/zenodo.24988753
 - **License**: MIT
 
 ## Abstract

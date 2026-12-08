@@ -10,6 +10,7 @@ Ready for Prime Time," _The Journal of Retirement_ 14(1): 58–85,
 https://doi.org/10.3905/jor.2026.011
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/econ-ark/Life-Cycle-Prime-Time/HEAD)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24988753.svg)](https://doi.org/10.5281/zenodo.24988753)
 
 ## Overview
 
@@ -174,7 +175,8 @@ allow exploration of the estimation results.
 This repository complies with [REMARK](https://github.com/econ-ark/REMARK)
 (Reproducible Explorations Made using ARK) standards:
 
-- **Tier**: 3 (Published REMARK): release v1.0.0 is archived on Zenodo
+- **Tier**: 3 (Published REMARK): release v1.0.0 is archived on Zenodo as
+  [doi:10.5281/zenodo.24988753](https://doi.org/10.5281/zenodo.24988753)
 - Dockerfile for containerized execution
 - `reproduce.sh` and `reproduce_min.sh` for automated reproduction
 - `binder/environment.yml` for Binder and REMARK cli.py compatibility
@@ -206,6 +208,9 @@ If you use this repository, please cite the published paper:
 
 `CITATION.cff` gives the same reference, so GitHub's "Cite this repository"
 link offers it too.
+
+To cite the code itself, release v1.0.0 is archived on Zenodo as
+[doi:10.5281/zenodo.24988753](https://doi.org/10.5281/zenodo.24988753).
 
 ## Authors
 
