@@ -2,6 +2,21 @@
 # REMARK metadata (econ-ark/REMARK STANDARD.md). econ-ark.org lays this over CITATION.cff.
 tier: 3
 doi: 10.5281/zenodo.24988753
+# econ-ark.org's REMARK filter lists only pages whose tags include REMARK.
+tags:
+  - REMARK
+  - Reproduction
+  - Notebook
+title-original-paper: "Life-Cycle Modeling Is Ready for Prime Time"
+authors-original-paper:
+  - Christopher D. Carroll
+  - Alan Lujan
+  - Matthew N. White
+identifiers-paper:
+  - type: doi
+    value: 10.3905/jor.2026.011
+  - type: url
+    value: https://doi.org/10.3905/jor.2026.011
 ---
 
 # REMARK Metadata
