@@ -242,6 +242,21 @@ _reproduce_exit_handler() {
 trap '_reproduce_exit_handler' EXIT
 
 # ============================================================================
+# THE PROJECT ENVIRONMENT'S PYTHON
+# ============================================================================
+# uv's project environment is .venv, or $UV_PROJECT_ENVIRONMENT. Its python is
+# bin/python, except in a Windows environment (run from Git Bash), which has
+# Scripts/python.exe and no bin/.
+project_python() {
+    local env="${UV_PROJECT_ENVIRONMENT:-.venv}"
+    if [[ ! -e "$env/bin/python" && -e "$env/Scripts/python.exe" ]]; then
+        echo "$env/Scripts/python.exe"
+    else
+        echo "$env/bin/python"
+    fi
+}
+
+# ============================================================================
 # ESTIMAGIC: ONE COPY, ALWAYS OPTIMAGIC'S
 # ============================================================================
 # estimagic 0.4.7 (pinned in pyproject.toml; tranquilo needs it) and optimagic
@@ -258,7 +273,8 @@ trap '_reproduce_exit_handler' EXIT
 # python is named explicitly because, run inside a conda environment (as the
 # REMARK tooling does), uv pip would otherwise install into that one.
 use_optimagic_copy_of_estimagic() {
-    local python="${UV_PROJECT_ENVIRONMENT:-.venv}/bin/python"
+    local python
+    python=$(project_python)
     local pin
     pin=$(uv export --frozen --no-hashes 2>/dev/null | grep -E '^optimagic==' | head -1)
     if [[ -z "$pin" ]]; then
